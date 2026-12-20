@@ -41,21 +41,21 @@ export default function SettingsComponent({
 							icon={<TableRowAssetIcon name="ChatIcon" />}
 							label="Previews per message"
 							trailing={
-								<Text variant="text-sm/medium" color="text-muted">
+								<Text variant="body-sm/medium" color="text-muted">
 									{maxPreviews}
 								</Text>
 							}
 							subLabel={
 								<Stack spacing={8}>
-									<Text variant="text-xs/medium" color="text-muted">
+									<Text variant="body-xs/medium" color="text-muted">
 										Only the first links in a message get a preview.
 									</Text>
 									<Slider
 										step={1}
-										minimumValue={1}
-										maximumValue={MaxPreviewsLimit}
+										minValue={1}
+										maxValue={MaxPreviewsLimit}
 										value={maxPreviews}
-										onValueChange={maxPreviews => storage.set({ maxPreviews })}
+										onChange={maxPreviews => storage.set({ maxPreviews })}
 									/>
 								</Stack>
 							}
@@ -64,21 +64,21 @@ export default function SettingsComponent({
 							icon={<TableRowAssetIcon name="ArrowsUpDownIcon" />}
 							label="Maximum height"
 							trailing={
-								<Text variant="text-sm/medium" color="text-muted">
+								<Text variant="body-sm/medium" color="text-muted">
 									{maxHeight}dp
 								</Text>
 							}
 							subLabel={
 								<Stack spacing={8}>
-									<Text variant="text-xs/medium" color="text-muted">
+									<Text variant="body-xs/medium" color="text-muted">
 										Taller messages fade out at the bottom.
 									</Text>
 									<Slider
 										step={MaxHeightRange.step}
-										minimumValue={MaxHeightRange.min}
-										maximumValue={MaxHeightRange.max}
+										minValue={MaxHeightRange.min}
+										maxValue={MaxHeightRange.max}
 										value={maxHeight}
-										onValueChange={maxHeight => storage.set({ maxHeight })}
+										onChange={maxHeight => storage.set({ maxHeight })}
 									/>
 								</Stack>
 							}

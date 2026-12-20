@@ -168,7 +168,7 @@ export default function ValencedThemesBackgroundSettingScreen({
 							text="Reset"
 							onPress={() => setBackgroundSettings(null).catch(showErrorToast)}
 						/>
-						<Text variant="text-sm/medium" color="text-muted">
+						<Text variant="body-sm/medium" color="text-muted">
 							Follow your color theme's background again.
 						</Text>
 					</Stack>
@@ -203,18 +203,18 @@ function SliderRow({
 		<TableRow
 			label={label}
 			trailing={
-				<Text variant="text-sm/medium" color="text-muted">
+				<Text variant="body-sm/medium" color="text-muted">
 					{format(current)}
 				</Text>
 			}
 			subLabel={
 				<Slider
 					value={current}
-					minimumValue={min}
-					maximumValue={max}
+					minValue={min}
+					maxValue={max}
 					step={step}
-					onValueChange={setCurrent}
-					onSlidingComplete={onCommit}
+					onChange={setCurrent}
+					onChangeEnd={onCommit}
 				/>
 			}
 		/>

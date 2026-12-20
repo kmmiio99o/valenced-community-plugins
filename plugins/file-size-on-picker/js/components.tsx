@@ -98,9 +98,9 @@ function SizeTag({ uri }: { uri: string }) {
 				color={
 					size >= SIZE_DANGER_THRESHOLD
 						? 'text-feedback-critical'
-						: 'text-overlay-light'
+						: 'text-default'
 				}
-				variant="text-xs/bold"
+				variant="body-xs/semibold"
 			>
 				{formatBytes(size)}
 			</Text>

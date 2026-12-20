@@ -27,24 +27,22 @@ export default function SettingsComponent({
 							icon={<TableRowAssetIcon name="ReactionIcon" />}
 							label="Maximum reactions"
 							trailing={
-								<Text variant="text-sm/medium" color="text-muted">
+								<Text variant="body-sm/medium" color="text-muted">
 									{maxReactions === MaxReactionsLimit ? 'All' : maxReactions}
 								</Text>
 							}
 							subLabel={
 								<Stack spacing={8}>
-									<Text variant="text-xs/medium" color="text-muted">
+									<Text variant="body-xs/medium" color="text-muted">
 										Messages with more different reactions than this won't be
 										fetched.
 									</Text>
 									<Slider
 										step={1}
-										minimumValue={1}
-										maximumValue={MaxReactionsLimit}
+										minValue={1}
+										maxValue={MaxReactionsLimit}
 										value={maxReactions}
-										onValueChange={maxReactions =>
-											storage.set({ maxReactions })
-										}
+										onChange={maxReactions => storage.set({ maxReactions })}
 									/>
 								</Stack>
 							}

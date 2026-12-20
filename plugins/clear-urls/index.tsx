@@ -1,11 +1,10 @@
-import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { onFluxEventDispatched } from '@valenced/discord/flux'
-import { instead } from '@valenced/patcher'
+import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
+import { instead } from '@valenced/patcher'
 import SettingsComponent from './settings'
 import { DefaultSettings } from './shared'
-import type { JsonStorage } from '@valenced/json-storage'
 import type { Settings } from './shared'
 
 interface MessagesModule {
@@ -68,13 +67,17 @@ const TRACKING_PARAMS = [
 	'referrer',
 ]
 
-const TRACKING_RE = new RegExp(`([?&])(${TRACKING_PARAMS.join('|')})=[^&]*&?`, 'gi')
-const TRAILING_QS = /[?&]$/
+const TRACKING_RE = new RegExp(
+	`([?&])(${TRACKING_PARAMS.join('|')})=[^&\\s#]*`,
+	'gi',
+)
+const TRAILING_QS = /[?&](?=\s|$)/
 
 function cleanUrl(text: string) {
 	return text
 		.replace(TRACKING_RE, '$1')
-		.replace(/([?&])+/g, '$1')
+		.replace(/([?&])+/g, m => m[0])
+		.replace(/&(?=#)/g, '')
 		.replace(TRAILING_QS, '')
 		.replace(/\?#/, '#')
 }
@@ -93,17 +96,22 @@ export default plugin<{ jsonStorage: Settings }>({
 	},
 	start({ cleanup, jsonStorage }) {
 		cleanup(
-			instead(Clipboard, 'setString', (args, orig) => {
-				if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy) {
-					args[0] = cleanString(args[0])
-				}
-				return orig(...args)
-			}),
+			instead(
+				Clipboard,
+				'setString',
+				(args: any[], orig: (...a: any[]) => any) => {
+					if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy) {
+						args[0] = cleanString(args[0])
+					}
+					return orig(...args)
+				},
+			),
 		)
 
 		cleanup(
 			onFluxEventDispatched('MESSAGE_CREATE', evt => {
-				if (!jsonStorage.cache?.enabled) return evt
+				if (!jsonStorage.cache?.enabled || !jsonStorage.cache?.cleanIncoming)
+					return evt
 				const msg = evt?.message
 				if (msg?.content) msg.content = cleanString(msg.content)
 				return evt
@@ -117,14 +125,22 @@ export default plugin<{ jsonStorage: Settings }>({
 					const module = mod as { default: MessagesModule }
 					cleanup(
 						instead(module.default, 'sendMessage', (args, orig) => {
-							if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy && typeof args[1] === 'string')
+							if (
+								jsonStorage.cache?.enabled &&
+								jsonStorage.cache?.cleanOnCopy &&
+								typeof args[1] === 'string'
+							)
 								args[1] = cleanString(args[1])
 							return orig(...args)
 						}),
 					)
 					cleanup(
 						instead(module.default, 'editMessage', (args, orig) => {
-							if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy && typeof args[2] === 'string')
+							if (
+								jsonStorage.cache?.enabled &&
+								jsonStorage.cache?.cleanOnCopy &&
+								typeof args[2] === 'string'
+							)
 								args[2] = cleanString(args[2])
 							return orig(...args)
 						}),
