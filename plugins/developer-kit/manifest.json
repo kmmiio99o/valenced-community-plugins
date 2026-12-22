@@ -3,12 +3,12 @@
 	"id": "valenced.developer-kit",
 	"name": "Developer Kit",
 	"description": "Tools assisting Valenced developers.",
-	"author": "Valenced",
+	"author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
 	"contributors": [
 		"Palm <629368283354628116> (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")"
 	],
 	"icon": "WrenchIcon",
-	"version": "1.0.3",
+	"version": "1.1.0",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
